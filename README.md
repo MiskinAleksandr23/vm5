@@ -34,3 +34,5 @@ python3 bench/benchmark.py --native ./Sort
 lamac -s examples/Sort.lama
 lamac -i examples/Sort.lama
 ```
+
+Реализованы только штук 5 основных встроенных функций Lama (read, write, length, string, stringcat), остальные для тестов не нужны(понятно что при желании можно и все поддержать)
