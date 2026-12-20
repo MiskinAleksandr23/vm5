@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+project_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+java_home=${GRAALVM_HOME:-}
+if [ -z "$java_home" ] && [ -x "$project_dir/.graalvm/bin/java" ]; then
+    java_home="$project_dir/.graalvm"
+fi
+java_home=${java_home:-${JAVA_HOME:-}}
+if [ -n "$java_home" ]; then
+    java_command="$java_home/bin/java"
+else
+    java_command=java
+fi
+if [ ! -d "$project_dir/build/install/vm5/lib" ]; then
+    printf '%s\n' 'Run ./gradlew installDist' >&2
+    exit 1
+fi
+exec "$java_command" -Xss64m --enable-native-access=ALL-UNNAMED -cp "$project_dir/build/install/vm5/lib/*" lama.Main "$@"

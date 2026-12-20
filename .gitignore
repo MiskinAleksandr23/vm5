@@ -1,0 +1,8 @@
+.gradle/
+.graalvm/
+build/
+.DS_Store
+*.log
+!bench/sort-jit.log
+__pycache__/
+*.pyc

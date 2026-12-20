@@ -1,0 +1,38 @@
+plugins {
+    id 'application'
+    id 'antlr'
+}
+
+repositories {
+    mavenCentral()
+}
+
+def truffleVersion = '24.1.2'
+
+configurations.api {
+    setExtendsFrom(extendsFrom.findAll { it.name != 'antlr' })
+}
+
+dependencies {
+    antlr 'org.antlr:antlr4:4.13.2'
+    implementation 'org.antlr:antlr4-runtime:4.13.2'
+    implementation "org.graalvm.polyglot:polyglot:${truffleVersion}"
+    implementation "org.graalvm.truffle:truffle-api:${truffleVersion}"
+    runtimeOnly "org.graalvm.truffle:truffle-runtime:${truffleVersion}"
+    annotationProcessor "org.graalvm.truffle:truffle-dsl-processor:${truffleVersion}"
+}
+
+application {
+    mainClass = 'lama.Main'
+    applicationDefaultJvmArgs = ['-Xss64m', '--enable-native-access=ALL-UNNAMED']
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+generateGrammarSource {
+    maxHeapSize = '1g'
+    arguments += ['-visitor', '-package', 'lama.antlr', '-long-messages']
+}
