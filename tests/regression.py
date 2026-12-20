@@ -30,7 +30,7 @@ def check(source, command):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--lama-dir", type=Path, required=True)
+    parser.add_argument("--lama-dir", type=Path, default=ROOT / "tests" / "Lama")
     parser.add_argument("--no-build", action="store_true")
     parser.add_argument("--no-jit", action="store_true")
     args = parser.parse_args()
